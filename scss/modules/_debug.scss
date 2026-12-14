@@ -181,6 +181,7 @@ input {
   outline: 1px solid #fca600 !important;
 }
 
+// stylelint-disable-next-line selector-no-deprecated
 keygen {
   outline: 1px solid #b31e00 !important;
 }
@@ -257,6 +258,7 @@ object {
   outline: 1px solid #0c9 !important;
 }
 
+// stylelint-disable-next-line selector-no-deprecated
 param {
   outline: 1px solid #37ffc4 !important;
 }

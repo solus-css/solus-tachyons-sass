@@ -40,7 +40,7 @@
 ///  @param {Map} $map - The map to generate classes from.
 ///  @param {String} $prefix - The prefix to prepend to the class name.
 ///  @param {String} $suffix - The suffix to append to the class name.
-///  @param {String} $suffix - The suffix to append to the class name.
+///  @param {String} $bkpt-suffix - The breakpoint suffix to append to the class name.
 ///  @param {Integer} $i - Incrementor, defaults to 0, use to set starting value.
 /// @example
 /// @include generate-compound-classes(
@@ -74,7 +74,7 @@
         $prefix: $prefix + "-";
       }
 
-      // if the string $suffix does start with '-'
+      // if the string $suffix does not start with '-'
       @if not starts-with($suffix, "-") and $suffix != "" {
         $suffix: "-" + $suffix;
       }

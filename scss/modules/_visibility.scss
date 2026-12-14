@@ -11,6 +11,7 @@
 @include generate-breakpoints {
   .clip#{$bkpt-suffix} {
     position: fixed !important;
+    // stylelint-disable-next-line property-no-deprecated
     clip: rect(1px, 1px, 1px, 1px);
   }
 }

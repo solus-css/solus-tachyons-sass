@@ -21,10 +21,10 @@
     font-variant: small-caps;
   }
 
-  /* Combine this class with a width to truncate text (or just leave as is to truncate at width of containing element. */
+  /* Combine this class with a width to truncate text (or just leave as is to truncate at width of containing element). */
   .truncate#{$bkpt-suffix} {
     overflow: hidden;
-    white-space: nowrap;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

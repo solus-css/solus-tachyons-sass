@@ -3,7 +3,7 @@ $breakpoint-not-small: "screen and (min-width: 30em)" !default;
 $breakpoint-medium: "screen and (min-width: 30em) and (max-width: 60em)" !default;
 $breakpoint-large: "screen and (min-width: 60em)" !default;
 
-// Empty starting value is requried to generate non-breakpoint classes.
+// Empty starting value is required to generate non-breakpoint classes.
 $breakpoints: (
   "": "",
   "ns": $breakpoint-not-small,
@@ -12,15 +12,17 @@ $breakpoints: (
 ) !default;
 
 // Typography
-$sans-serif: -apple-system, blinkmacsystemfont, "avenir next", avenir, helvetica,
+$sans-serif:
+  -apple-system, blinkmacsystemfont, "avenir next", avenir, helvetica,
   "helvetica neue", ubuntu, roboto, noto, "segoe ui", arial, sans-serif !default;
 $serif: georgia, serif !default;
 $code: consolas, monaco, monospace !default;
 $courier: "'Courier Next'", courier, monospace;
 $helvetica: "'helvetica neue'", helvetica, sans-serif;
 $avenir: "'avenir next'", avenir, sans-serif;
-$athelas: athelas, georga, serif;
-$georga: georgia, serif;
+$athelas: athelas, georgia, serif;
+$georgia: georgia, serif;
+$georga: $georgia;
 $times: times, serif;
 $bodoni: "'Bodoni MT'", serif;
 $calisto: "'Calisto MT'", serif;
@@ -37,7 +39,7 @@ $font-families: (
   "helvetica": $helvetica,
   "avenir": $avenir,
   "athelas": $athelas,
-  "georgia": $georga,
+  "georgia": $georgia,
   "times": $times,
   "bodoni": $bodoni,
   "calisto": $calisto,
@@ -116,15 +118,15 @@ $heights-percent: (
 ) !default;
 
 $heights-viewport: (
-  "h-25": 25vh,
-  "h-50": 50vh,
-  "h-75": 75vh,
-  "h-100": 100vh,
+  "vh-25": 25vh,
+  "vh-50": 50vh,
+  "vh-75": 75vh,
+  "vh-100": 100vh,
 ) !default;
 
 $heights-min: (
   "min-h-25": 25%,
-  "min-h-100 ": 100%,
+  "min-h-100": 100%,
   "min-vh-100": 100vh,
 ) !default;
 
@@ -154,7 +156,7 @@ $widths: (
   "w-90": 90%,
   "w-100": 100%,
   "w-third": "calc(100% / 3)",
-  "w-two-thirds": "calc(100% / 1 0.5)",
+  "w-two-thirds": "calc(100% / 1.5)",
   "w-auto": auto,
 ) !default;
 
@@ -278,21 +280,21 @@ $color-scales: (
 
 $opacities: (
   "o-100": 1,
-  "o-90": 90,
-  "o-80": 80,
-  "o-70": 70,
-  "o-60": 60,
-  "o-50": 50,
-  "o-40": 40,
-  "o-30": 30,
-  "o-20": 20,
-  "o-10": 10,
-  "o-05": 0.5,
-  "o-025": 0.25,
+  "o-90": 0.9,
+  "o-80": 0.8,
+  "o-70": 0.7,
+  "o-60": 0.6,
+  "o-50": 0.5,
+  "o-40": 0.4,
+  "o-30": 0.3,
+  "o-20": 0.2,
+  "o-10": 0.1,
+  "o-05": 0.05,
+  "o-025": 0.025,
   "o-0": 0,
 ) !default;
 
-// Utilites
+// Utilities
 
 $ratios: (
   "aspect-ratio--16x9": 56.25%,
@@ -309,13 +311,13 @@ $ratios: (
 ) !default;
 
 $rotations: (
-  "rorate-45": 45deg,
-  "rorate-90": 90deg,
-  "rorate-135": 135deg,
-  "rorate-180": 180deg,
-  "rorate-225": 225deg,
-  "rorate-270": 270deg,
-  "rorate-315": 315deg,
+  "rotate-45": 45deg,
+  "rotate-90": 90deg,
+  "rotate-135": 135deg,
+  "rotate-180": 180deg,
+  "rotate-225": 225deg,
+  "rotate-270": 270deg,
+  "rotate-315": 315deg,
 ) !default;
 
 $z-indexes: (
@@ -323,6 +325,7 @@ $z-indexes: (
   "z-1": 1,
   "z-2": 2,
   "z-3": 3,
+  "z-4": 4,
   "z-5": 5,
   "z-999": 999,
   "z-9999": 9999,

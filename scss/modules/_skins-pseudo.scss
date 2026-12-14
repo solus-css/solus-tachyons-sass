@@ -10,8 +10,8 @@
 
  */
 @include generate-breakpoints {
-  @include generate-compound-classes($color-scales, hover) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
+  @include generate-compound-classes($color-scales, hover, "", $bkpt-suffix)
+    using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$key}#{$bkpt-suffix} {
       &:hover,
       &:focus {

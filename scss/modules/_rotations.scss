@@ -7,10 +7,10 @@
 
 */
 @include generate-breakpoints {
-  @include generate-compound-classes($rotations, "", $bkpt-suffix) using
+  @include generate-compound-classes($rotations, "", "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$key}#{$bkpt-suffix} {
-      transform: var(--#{$key}, #{$value});
+      transform: rotate(var(--#{$key}, #{$value}));
     }
   }
 }

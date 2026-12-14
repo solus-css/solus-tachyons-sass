@@ -4,7 +4,7 @@ Tachyons Sass partials.
 
 Solus-Tachyons aims to leverage the tooling of Sass in the same way [tachyons-css](http://tachyons.io/) utilises PostCSS, thus enabling the creation of custom breakpoints and variable definitions when generating Tachyons modules with Sass. While there is a [tachyons-sass](https://github.com/tachyons-css/tachyons-sass) variant from which this project is forked, it does not fully leverage the potential of Sass.
 
-Solus-Tachyons breaks from the Tachyons parent project by integrating [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/--*) alongside Sass variables definitions so that they can be used interchangeably within your projects. These features allow Tachyons scales and structure to be selectively used to provide uniformity in a project (for example, when using BEM methodology) while also allowing the option of generating selected Tachyons partials when you want to add "just a sprinkle" of Tachyons. These features are beneficial when using hybrid authoring approaches and migrating to or away from Tachyons.
+Solus-Tachyons breaks from the Tachyons parent project by integrating [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/--*) alongside Sass variable definitions so that they can be used interchangeably within your projects. These features allow Tachyons scales and structure to be selectively used to provide uniformity in a project (for example, when using BEM methodology) while also allowing the option of generating selected Tachyons partials when you want to add "just a sprinkle" of Tachyons. These features are beneficial when using hybrid authoring approaches and migrating to or away from Tachyons.
 
 ## Local Setup
 
@@ -25,7 +25,7 @@ npm i https://github.com/solus-css/solus-tachyons-sass
 ### Basic Usage
 
 ```scss
-@import "path/to/tachyons.scss";
+@use "path/to/tachyons.scss";
 ```
 
 ### Development options
@@ -43,15 +43,11 @@ If you'd like to just build the CSS once without watching the sass directory, ru
 
 ```npm run build```
 
-If you want to check that a class hasn't been redefined or 'mutated,' there is a linter to check that all of the classes have only been defined once. This can be useful if you are using another library or have written some of your own CSS and want to make sure there are no naming collisions. To do this run the command:
-
-```npm run mutations```
-
-Stylelint can be used to lint generated css after a `build` command by running the command:
+Stylelint can be used to lint the Sass source files by running the command:
 
 ```npm run lint:css```
 
-Solus-Tachyons-SASS is bunnedled with [wallace-cli](https://github.com/projectwallace/wallace-cli). After a build, you can generate a report of useful statistics about your CSS in your terminal by running the command:
+Solus-Tachyons-SASS is bundled with [wallace-cli](https://github.com/projectwallace/wallace-cli). After a build, you can generate a report of useful statistics about your CSS in your terminal by running the command:
 
 ```npm run wallace```
 
@@ -61,7 +57,7 @@ Solus-Tachyons includes custom CSS properties for colors and all unit based valu
 
 For example the [spacing values](http://tachyons.io/docs/layout/spacing/) for `margin-all` (ie `.ma3`) are governed by the CSS custom property: `var(--spacing-medium)` which corresponds to the Sass variable `$spacing-medium`.
 
-Custom CSS properties are defined in `*-vars.scss` files that appear along side the partial definitions for that group, while global Sass variables are found in `_all_variables.scss`.
+Custom CSS properties are defined in `*-props.scss` files that appear alongside the partial definitions for that group, while global Sass variables are found in `_variables.scss`.
 
 ## Sass
 
@@ -69,9 +65,9 @@ Solus-Tachyons-SASS uses variables and mixins to construct Sass partials for eac
 
 ### Sass Variables
 
- Sass variable names are identical to their custom property counterpart, a pattern established by [tachons-sass](https://github.com/tachyons-css/tachyons-sass) from which this project is forked. See also [tachyons-custom](https://github.com/solus-css/tachyons-custom) which offers a near identical suite of custom variables, with the notable exception of properties related to colors [ie skins](https://github.com/solus-css/tachyons-custom/blob/master/src/_variables.css), where [tachyons-custom](https://github.com/solus-css/tachyons-custom) has a greatly expanded color property set, diverging from the parent project.
+Sass variable names are identical to their custom property counterpart, a pattern established by [tachyons-sass](https://github.com/tachyons-css/tachyons-sass) from which this project is forked. See also [tachyons-custom](https://github.com/solus-css/tachyons-custom) which offers a near identical suite of custom variables, with the notable exception of properties related to colors [ie skins](https://github.com/solus-css/tachyons-custom/blob/master/src/_variables.css), where [tachyons-custom](https://github.com/solus-css/tachyons-custom) has a greatly expanded color property set, diverging from the parent project.
 
-Sass global variables are defined in the file `_all_variables.scss`.
+Sass global variables are defined in the file `_variables.scss`.
 
 ### Sass Mixins
 
@@ -83,9 +79,9 @@ Each Tachyons module utilises a matched collection of Sass mixins. Mixins are de
 
 ### Custom Breakpoints
 
-Breakpoints and their utility class prefixes are defined in `_all_variables.scss`. The mixin that does the heavy lifting can be found in `_breakpoint-gen-mixin.scss`.
+Breakpoints and their utility class prefixes are defined in `_variables.scss`. The mixin that does the heavy lifting can be found in `scss/generators/_breakpoints.scss`.
 
-Adding or tweaking breakpoints can be done by modifying the key:value pairs of the `$breakpoints` map found in `_all_variables.scss`:
+Adding or tweaking breakpoints can be done by modifying the key:value pairs of the `$breakpoints` map found in `_variables.scss`:
 
 ```scss
 // Custom Media Query Variables
@@ -103,7 +99,7 @@ $breakpoints: (
 ) !default;
 ```
 
-> NOTE: Be mindful when adding arbitrary breakpoints as these will balloon the overall size of your compiled CSS, as each suite of Tachyons utility classes will be generated for every breakpoint.
+> NOTE: Be mindful when adding arbitrary breakpoints as these will balloon the overall size of your compiled CSS, as each suite of Tachyons utility classes will be generated for every breakpoint.
 
 ## Differences between Tachyons and Solus-Tachyons
 
@@ -111,7 +107,7 @@ Where backwards compatibility is no longer a concern, we have begun removing or 
 
 ### Tooling
 
-This project has adopted a few tools to speed build times, and reduce cognitave overhead. These include [dart-sass](https://www.npmjs.com/package/sass), for new Sass features, as well as and [stylelint](https://www.npmjs.com/package/stylelint), and [prettier](https://www.npmjs.com/package/prettier) for code formatting. Because there doesn't appear to be a perfect configureation which will follow Tachyons formatting conventions  –– we decided not to bikeshed about it and just let Stylelint+Prettier do that work.
+This project has adopted a few tools to speed build times, and reduce cognitive overhead. These include [dart-sass](https://www.npmjs.com/package/sass), for new Sass features, as well as [stylelint](https://www.npmjs.com/package/stylelint), and [prettier](https://www.npmjs.com/package/prettier) for code formatting. Because there doesn't appear to be a perfect configuration which will follow Tachyons formatting conventions -- we decided not to bikeshed about it and just let Stylelint+Prettier do that work.
 
 ### Color
 
@@ -119,11 +115,11 @@ Due to their flexibility, especially with animations, this project has chosen to
 
 ### IE6,7,8
 
-Where backwards compatibility is no longer a concern, we have begun removing the styles that target older versions  of IE. Fortunately, these are few and far between:
+Where backwards compatibility is no longer a concern, we have begun removing the styles that target older versions of IE. Fortunately, these are few and far between:
 
-- Reference to `<command>` element removed from `_debug.sass`.
-- `_clears.sass` currently uses [Nicolas Gallagher's](http://nicolasgallagher.com/micro-clearfix-hack/) clearfix hack. As most layouts no longer use floats, this module be removed from many projects.
-- `_visibility.scss` provides an accessable way to hide content using `.clip`, which in turn uses an underscore hack that targets IE6 and below.
+- Reference to `<command>` element removed from `_debug.scss`.
+- `_clears.scss` currently uses [Nicolas Gallagher's](http://nicolasgallagher.com/micro-clearfix-hack/) clearfix hack. As most layouts no longer use floats, this module can be removed from many projects.
+- `_visibility.scss` provides an accessible way to hide content using `.clip`, which in turn previously used an underscore hack targeting IE6 and below.
 
 ## License
 
