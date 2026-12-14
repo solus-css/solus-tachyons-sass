@@ -15,6 +15,7 @@
 @include generate-breakpoints {
   .word-normal#{$bkpt-suffix} {
     word-break: normal;
+    overflow-wrap: normal;
   }
 
   .word-wrap-all#{$bkpt-suffix} {
@@ -28,5 +29,6 @@
 
   .word-nowrap#{$bkpt-suffix} {
     word-break: keep-all;
+    overflow-wrap: normal;
   }
 }

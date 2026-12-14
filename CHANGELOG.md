@@ -67,4 +67,6 @@ Breaking: class names now follow one rule: a short prefix, a hyphen, then the va
 
 Responsive suffixes work as before: `.pa3-ns` is `.pa-3-ns`. The matching keys in the Sass maps and the CSS custom properties are renamed in the same way: `--f5` is `--f-5`, `--w-50` is `--w-50p`, `--br2` is `--r-2`.
 
+Fixed: `.word-nowrap` and `.word-normal` now undo `.word-wrap`, so `.word-wrap .word-nowrap-ns` works.
+
 For the original Tachyons class names, use the `tachyons-4.12-baseline` branch.
