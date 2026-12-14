@@ -15,8 +15,13 @@ const RENAMES = [
   [/^br(\d)/, 'r-$1'],
   // A percentage ends in `p`, so that `w-5` and `w-50p` cannot be confused
   [/^(w|h|mw|min-h)-(\d+)/, '$1-$2p'],
+  // A negative value starts with `n`: the opposite of `mt-1` is `mt-n1`
+  [/^n([arblt])(\d)/, 'm$1-n$2'],
+  [/^(top|right|bottom|left)--(\d)/, '$1-n$2'],
   // A number always follows a hyphen
-  [/^([a-z]+)(\d)/, '$1-$2']
+  [/^([a-z]+)(\d)/, '$1-$2'],
+  // There is only ever one hyphen
+  [/--/, '-']
 ]
 
 // Tachyons classes that Solus drops: second names for f-headline and
@@ -25,7 +30,7 @@ const REMOVED = /^\.f-[56](-ns|-m|-l)?$/
 
 // Classes Solus adds.
 const ADDITIONS = [
-  /^b--.+-(ns|m|l)$/, // Tachyons has no responsive border colors
+  /^b-.+-(ns|m|l)$/, // Tachyons has no responsive border colors
   /^word-(normal|wrap|wrap-all|nowrap)(-ns|-m|-l)?$/,
   /^pre-wrap(-ns|-m|-l)?$/
 ]
@@ -142,10 +147,10 @@ test('there are no classes beyond Tachyons and the listed additions', (t) => {
   t.deepEqual(extra, [])
 })
 
-test('a number in a class name always follows a hyphen', (t) => {
-  // An aspect ratio such as 16x9 is a single value
-  const names = [...classNames(actual)].map((name) => name.replace(/\d+x\d+/, ''))
-  t.deepEqual(names.filter((name) => /[a-z]\d/i.test(name)), [])
+test('a value always follows a single hyphen', (t) => {
+  // An aspect ratio such as 16x9 is a single value, and n1 is a negative one
+  const names = [...classNames(actual)].map((name) => name.replace(/(?<=-)(\d+x|n)(?=\d)/, ''))
+  t.deepEqual(names.filter((name) => /[a-z]\d|--/i.test(name)), [])
 })
 
 test('no two Tachyons classes share a Solus name', (t) => {

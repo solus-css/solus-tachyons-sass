@@ -103,25 +103,27 @@ Solus-Tachyons has the same classes as Tachyons v4.12.0, with the same values bu
 
 ### Class names
 
-Every class is a short prefix, a hyphen, then the value. Percentages end in `p`.
+Every class is a short prefix, a hyphen, then the value. Percentages end in `p`, and negative values start with `n`.
 
 ```html
-<div class="pa-3 w-50p r-2 f-5 fw-4">
+<div class="pa-3 mt-n1 w-50p r-2 f-5 fw-4">
 ```
 
 | Tachyons | Solus |
 | --- | --- |
 | `.pa3`, `.w1`, `.mw5`, `.fw4`, `.bw2` | `.pa-3`, `.w-1`, `.mw-5`, `.fw-4`, `.bw-2` |
 | `.w-50`, `.h-100`, `.mw-100`, `.min-h-100` | `.w-50p`, `.h-100p`, `.mw-100p`, `.min-h-100p` |
+| `.nt1`, `.na3`, `.top--1` | `.mt-n1`, `.ma-n3`, `.top-n1` |
 | `.f1` to `.f7` | `.f-1` to `.f-7` |
 | `.f-5`, `.f-6` | `.f-subheadline`, `.f-headline` |
 | `.br2`, `.br-100`, `.br-pill`, `.br--top` | `.r-2`, `.r-100p`, `.r-pill`, `.r-top` |
+| `.b--red`, `.dt--fixed`, `.aspect-ratio--16x9` | `.b-red`, `.dt-fixed`, `.aspect-ratio-16x9` |
 
 `.br-0` removes the right border, as in Tachyons. If you need the original names, use the [`tachyons-4.12-baseline`](https://github.com/solus-css/solus-tachyons-sass/tree/tachyons-4.12-baseline) branch.
 
 ### Additions
 
-- Responsive border colors, such as `.b--black-l`
+- Responsive border colors, such as `.b-black-l`
 - `.word-normal`, `.word-wrap`, `.word-wrap-all` and `.word-nowrap`
 - `.pre-wrap`
 
