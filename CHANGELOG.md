@@ -22,7 +22,7 @@ Also:
 
 v0.1.1 sees improved linting and corrects some errors when migrating to @mixin generators.
 
-It also restores parity with Tachyons v4.12.0, which the v0.1.0 refactor had broken. `npm test` now compares every rule with the `tachyons@4.12.0` package.
+It also restores parity with Tachyons v4.12.0, which the v0.1.0 refactor had broken. `npm test` now compares every Tachyons rule with the `tachyons@4.12.0` package, and fails on any class that is not a listed Solus addition. The declarations of those additions are not checked.
 
 Class names are back to Tachyons' own:
 
@@ -40,6 +40,6 @@ Values that were wrong:
 - `.strike`, `.no-underline`, `.v-base`, `.v-mid` and the `.word-*` classes, which had invalid values and did nothing.
 - `.sans-serif`, where `BlinkMacSystemFont` had been lowercased and Chrome ignored it.
 
-Removed, because Tachyons does not have them: responsive opacity, z-index, hover color and `.overflow-container` classes, `.br-circle`, `.min-h-25`, step 8 of the spacing scale, and text, background and hover classes for the faintest tints.
+Removed, because Tachyons does not have them: responsive opacity, z-index, hover color and `.overflow-container` classes, `.br-circle`, `.min-h-25`, step 8 of the spacing scale, the negative zero margins (`.na-0`, `.nl-0-l` and so on; use `.ma0`, `.ml0-l`), and text, background and hover classes for the faintest tints.
 
 normalize.css is the default again. Nu Reset is still included, and can be switched on in `tachyons.scss`.

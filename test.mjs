@@ -36,7 +36,7 @@ const solus = sass.compile('tachyons.scss', {
   logger: sass.Logger.silent
 }).css
 
-/** Replace every var() with its fallback, or its value when it has none. */
+/** Replace every var() as a browser would: its value, or its fallback when it has none. */
 function resolveVars (css) {
   const props = {}
   for (const [, name, value] of css.matchAll(/(--[\w-]+):\s*([^;}]+)/g)) {
@@ -44,7 +44,7 @@ function resolveVars (css) {
   }
   const pattern = /var\((--[\w-]+)(?:,\s*((?:[^()]|\([^()]*\))*))?\)/g
   return css.replace(pattern, (_, name, fallback) => {
-    const value = fallback ?? props[name]
+    const value = props[name] ?? fallback
     if (value === undefined) throw new Error(`${name} is not defined`)
     return value
   })
