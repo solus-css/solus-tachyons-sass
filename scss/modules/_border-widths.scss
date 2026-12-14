@@ -10,12 +10,12 @@
      bw = border-width
 
    Modifiers:
-     0 = 0 width border
-     1 = 1st step in border-width scale
-     2 = 2nd step in border-width scale
-     3 = 3rd step in border-width scale
-     4 = 4th step in border-width scale
-     5 = 5th step in border-width scale
+     -0 = 0 width border
+     -1 = 1st step in border-width scale
+     -2 = 2nd step in border-width scale
+     -3 = 3rd step in border-width scale
+     -4 = 4th step in border-width scale
+     -5 = 5th step in border-width scale
 
 */
 @include generate-breakpoints {

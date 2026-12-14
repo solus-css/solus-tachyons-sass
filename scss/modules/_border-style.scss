@@ -10,23 +10,23 @@
      b = border-style
 
    Modifiers:
-     --none   = none
-     --dotted = dotted
-     --dashed = dashed
-     --solid  = solid
+     -none   = none
+     -dotted = dotted
+     -dashed = dashed
+     -solid  = solid
 
  */
 @include generate-breakpoints {
-  .b--dotted#{$bkpt-suffix} {
+  .b-dotted#{$bkpt-suffix} {
     border-style: dotted;
   }
-  .b--dashed#{$bkpt-suffix} {
+  .b-dashed#{$bkpt-suffix} {
     border-style: dashed;
   }
-  .b--solid#{$bkpt-suffix} {
+  .b-solid#{$bkpt-suffix} {
     border-style: solid;
   }
-  .b--none#{$bkpt-suffix} {
+  .b-none#{$bkpt-suffix} {
     border-style: none;
   }
 }

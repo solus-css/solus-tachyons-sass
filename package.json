@@ -2,7 +2,7 @@
     "name": "solus-tachyons-sass",
     "description": "Transpiled Sass partials for Tachyons",
     "author": "Benjamin Rush (bnjmnrsh)",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "style": "css/tachyons.min.css",
     "main": "tachyons.scss",
     "files": [

@@ -43,3 +43,28 @@ Values that were wrong:
 Removed, because Tachyons does not have them: responsive opacity, z-index, hover color and `.overflow-container` classes, `.br-circle`, `.min-h-25`, step 8 of the spacing scale, the negative zero margins (`.na-0`, `.nl-0-l` and so on; use `.ma0`, `.ml0-l`), and text, background and hover classes for the faintest tints.
 
 normalize.css is the default again. Nu Reset is still included, and can be switched on in `tachyons.scss`.
+
+## v0.2.0
+
+Breaking: class names now follow one rule: a short prefix, a hyphen, then the value. Percentages end in `p`, and negative values start with `n`. Only names change; the tests still compare every value with Tachyons v4.12.0, apart from vendor-prefixed properties.
+
+| Tachyons                                                                       | Solus                                                                      |                                                       |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `.pa3`, `.mt0`                                                                 | `.pa-3`, `.mt-0`                                                           | Spacing                                               |
+| `.nt1`, `.na3`                                                                 | `.mt-n1`, `.ma-n3`                                                         | Negative margins                                      |
+| `.top--1`, `.left--2`                                                          | `.top-n1`, `.left-n2`                                                      | Negative positions                                    |
+| `.w1`, `.h1`, `.mw1`                                                           | `.w-1`, `.h-1`, `.mw-1`                                                    | Size steps                                            |
+| `.w-50`, `.h-50`, `.mw-100`, `.min-h-100`                                      | `.w-50p`, `.h-50p`, `.mw-100p`, `.min-h-100p`                              | Percentages                                           |
+| `.f1` to `.f7`                                                                 | `.f-1` to `.f-7`                                                           | Font size                                             |
+| `.f-5`, `.f-6`                                                                 | `.f-subheadline`, `.f-headline`                                            | `.f-5` and `.f-6` are now the old `.f5` and `.f6`     |
+| `.fw4`, `.bw2`                                                                 | `.fw-4`, `.bw-2`                                                           | Font weight, border width                             |
+| `.br0` to `.br4`                                                               | `.r-0` to `.r-4`                                                           | Border radius. `.br-0` still removes the right border |
+| `.br-100`, `.br-pill`                                                          | `.r-100p`, `.r-pill`                                                       |                                                       |
+| `.br--top`, `.br--right`, `.br--bottom`, `.br--left`                           | `.r-top`, `.r-right`, `.r-bottom`, `.r-left`                               |                                                       |
+| `.br-inherit`, `.br-initial`, `.br-unset`                                      | `.r-inherit`, `.r-initial`, `.r-unset`                                     |                                                       |
+| `.b--red`, `.b--dashed`                                                        | `.b-red`, `.b-dashed`                                                      | Border color and style                                |
+| `.dt--fixed`, `.absolute--fill`, `.striped--light-gray`, `.aspect-ratio--16x9` | `.dt-fixed`, `.absolute-fill`, `.striped-light-gray`, `.aspect-ratio-16x9` | One hyphen, never two                                 |
+
+Responsive suffixes work as before: `.pa3-ns` is `.pa-3-ns`. The matching keys in the Sass maps and the CSS custom properties are renamed in the same way: `--f5` is `--f-5`, `--w-50` is `--w-50p`, `--br2` is `--r-2`.
+
+For the original Tachyons class names, use the `tachyons-4.12-baseline` branch.

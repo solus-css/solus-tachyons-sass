@@ -103,7 +103,7 @@ a:not([class]) {
   Make sure textareas without a rows attribute don't collapse.
 */
 textarea:not([rows]) {
-  min-height: var(--h4, 8rem);
+  min-height: var(--h-4, 8rem);
 }
 /*
   Give anything anchored to some extra scroll margin.

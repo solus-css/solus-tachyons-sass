@@ -20,14 +20,14 @@
      b = bottom
      l = left
 
-     0 = none
-     1 = 1st step in spacing scale
-     2 = 2nd step in spacing scale
-     3 = 3rd step in spacing scale
-     4 = 4th step in spacing scale
-     5 = 5th step in spacing scale
-     6 = 6th step in spacing scale
-     7 = 7th step in spacing scale
+     -0 = none
+     -1 = 1st step in spacing scale
+     -2 = 2nd step in spacing scale
+     -3 = 3rd step in spacing scale
+     -4 = 4th step in spacing scale
+     -5 = 5th step in spacing scale
+     -6 = 6th step in spacing scale
+     -7 = 7th step in spacing scale
 
 */
 // The copy separator is a one-off for nested copy, not a step in the scale.
@@ -36,88 +36,88 @@ $spacing-scale: map.remove($spacings, "spacing-copy-separator");
 @include generate-breakpoints {
   @include generate-compound-classes($spacing-scale, pa, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, pl, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding-left: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, pr, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding-right: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, pb, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding-bottom: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, pt, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding-top: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, pv, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding-top: var(--#{$key}, #{$value});
       padding-bottom: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, ph, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       padding-right: var(--#{$key}, #{$value});
       padding-left: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, ma, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, ml, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin-left: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, mr, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin-right: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, mb, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin-bottom: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, mt, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin-top: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, mv, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin-top: var(--#{$key}, #{$value});
       margin-bottom: var(--#{$key}, #{$value});
     }
   }
   @include generate-compound-classes($spacing-scale, mh, "", $bkpt-suffix) using
     ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
+    .#{$prefix}-#{$i}#{$bkpt-suffix} {
       margin-right: var(--#{$key}, #{$value});
       margin-left: var(--#{$key}, #{$value});
     }
