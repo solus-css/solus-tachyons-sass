@@ -10,10 +10,10 @@
      b = border-style
 
    Modifiers:
-     --none   = none
-     --dotted = dotted
-     --dashed = dashed
-     --solid  = solid
+     -none   = none
+     -dotted = dotted
+     -dashed = dashed
+     -solid  = solid
 
  */
 @include generate-breakpoints {

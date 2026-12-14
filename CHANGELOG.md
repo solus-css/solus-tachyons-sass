@@ -46,7 +46,7 @@ normalize.css is the default again. Nu Reset is still included, and can be switc
 
 ## v0.2.0
 
-Breaking: class names now follow one rule: a short prefix, a hyphen, then the value. Percentages end in `p`, and negative values start with `n`. Only names change; every value is still checked against Tachyons v4.12.0.
+Breaking: class names now follow one rule: a short prefix, a hyphen, then the value. Percentages end in `p`, and negative values start with `n`. Only names change; the tests still compare every value with Tachyons v4.12.0, apart from vendor-prefixed properties.
 
 | Tachyons                                                                       | Solus                                                                      |                                                       |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------- |
