@@ -7,6 +7,22 @@ import * as sass from 'sass'
 // Tachyons v4.12.0 is the reference. Everything Solus does differently on
 // purpose is listed here; any other difference fails the tests.
 
+// Tachyons class names that Solus renames. The first matching pattern wins.
+const RENAMES = [
+  // `br` is border-right, so border radius is `r`
+  [/^br-100(?=$|-)/, 'r-100p'],
+  [/^br--?(pill|inherit|initial|unset|top|right|bottom|left)(?=$|-)/, 'r-$1'],
+  [/^br(\d)/, 'r-$1'],
+  // A percentage ends in `p`, so that `w-5` and `w-50p` cannot be confused
+  [/^(w|h|mw|min-h)-(\d+)/, '$1-$2p'],
+  // A number always follows a hyphen
+  [/^([a-z]+)(\d)/, '$1-$2']
+]
+
+// Tachyons classes that Solus drops: second names for f-headline and
+// f-subheadline, which clash with the renamed f5 and f6.
+const REMOVED = /^\.f-[56](-ns|-m|-l)?$/
+
 // Classes Solus adds.
 const ADDITIONS = [
   /^b--.+-(ns|m|l)$/, // Tachyons has no responsive border colors
@@ -50,8 +66,17 @@ function resolveVars (css) {
   })
 }
 
+function rename (name) {
+  const [pattern, replacement] = RENAMES.find(([pattern]) => pattern.test(name)) ?? []
+  return pattern ? name.replace(pattern, replacement) : name
+}
+
+/** Give the classes of a Tachyons selector their Solus names. */
+const toSolus = (selector) =>
+  selector.replace(/\.([a-z][\w-]*)/gi, (_, name) => `.${rename(name)}`)
+
 /** Map of "media selector" to its final declarations, in a normal form. */
-function parse (css) {
+function parse (css, translate = (selector) => selector) {
   const { code } = transform({
     filename: 'in.css',
     code: Buffer.from(resolveVars(css)),
@@ -63,7 +88,9 @@ function parse (css) {
     const rule = decl.parent
     if (rule.type !== 'rule' || /^-(webkit|moz|ms)-/.test(decl.prop)) return
     const media = rule.parent.type === 'atrule' ? rule.parent.params : ''
-    for (const selector of rule.selectors) {
+    for (const original of rule.selectors) {
+      const selector = translate(original)
+      if (selector === null) continue
       const key = `${media} ${selector}`.trim()
       if (!rules.has(key)) rules.set(key, {})
       rules.get(key)[decl.prop] = normalize(decl)
@@ -88,7 +115,9 @@ const classNames = (rules) =>
     [...key.matchAll(/\.(-?[a-z_][\w-]*)/gi)].map((match) => match[1])
   ))
 
-const expected = parse(tachyons)
+const expected = parse(tachyons, (selector) =>
+  REMOVED.test(selector) ? null : toSolus(selector)
+)
 const actual = parse(solus)
 
 test('every Tachyons rule exists with the same declarations', (t) => {
@@ -111,6 +140,17 @@ test('there are no classes beyond Tachyons and the listed additions', (t) => {
     (name) => !known.has(name) && !ADDITIONS.some((pattern) => pattern.test(name))
   )
   t.deepEqual(extra, [])
+})
+
+test('a number in a class name always follows a hyphen', (t) => {
+  // An aspect ratio such as 16x9 is a single value
+  const names = [...classNames(actual)].map((name) => name.replace(/\d+x\d+/, ''))
+  t.deepEqual(names.filter((name) => /[a-z]\d/i.test(name)), [])
+})
+
+test('no two Tachyons classes share a Solus name', (t) => {
+  const original = [...classNames(parse(tachyons))].filter((name) => !REMOVED.test(`.${name}`))
+  t.is(new Set(original.map(rename)).size, original.length)
 })
 
 test('responsive display classes override the base ones in both directions', (t) => {

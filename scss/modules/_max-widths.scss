@@ -10,23 +10,23 @@
      mw = max-width
 
    Modifiers
-     1 = 1st step in width scale
-     2 = 2nd step in width scale
-     3 = 3rd step in width scale
-     4 = 4th step in width scale
-     5 = 5th step in width scale
-     6 = 6th step in width scale
-     7 = 7th step in width scale
-     8 = 8th step in width scale
-     9 = 9th step in width scale
+     -1 = 1st step in width scale
+     -2 = 2nd step in width scale
+     -3 = 3rd step in width scale
+     -4 = 4th step in width scale
+     -5 = 5th step in width scale
+     -6 = 6th step in width scale
+     -7 = 7th step in width scale
+     -8 = 8th step in width scale
+     -9 = 9th step in width scale
 
-     -100 = literal value 100%
+     -100p = literal value 100%
 
      -none  = string value none
 
 */
 @include generate-breakpoints {
-  .mw-100#{$bkpt-suffix} {
+  .mw-100p#{$bkpt-suffix} {
     max-width: 100%;
   }
   @include generate-classes($max-widths, max-width, $bkpt-suffix);

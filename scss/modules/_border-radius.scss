@@ -7,49 +7,49 @@
    Docs: http://tachyons.io/docs/themes/border-radius/
 
    Base:
-     br   = border-radius
+     r    = border-radius (br is border-right)
 
    Modifiers:
-     0    = 0/none
-     1    = 1st step in scale
-     2    = 2nd step in scale
-     3    = 3rd step in scale
-     4    = 4th step in scale
+     -0   = 0/none
+     -1   = 1st step in scale
+     -2   = 2nd step in scale
+     -3   = 3rd step in scale
+     -4   = 4th step in scale
 
    Literal values:
-     -100 = 100%
+     -100p = 100%
      -pill = 9999px
 
 */
 @include generate-breakpoints {
   @include generate-classes($border-radii, border-radius, $bkpt-suffix);
 
-  .br--bottom#{$bkpt-suffix} {
+  .r-bottom#{$bkpt-suffix} {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
-  .br--top#{$bkpt-suffix} {
+  .r-top#{$bkpt-suffix} {
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .br--right#{$bkpt-suffix} {
+  .r-right#{$bkpt-suffix} {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .br--left#{$bkpt-suffix} {
+  .r-left#{$bkpt-suffix} {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  .br-inherit#{$bkpt-suffix} {
+  .r-inherit#{$bkpt-suffix} {
     border-radius: inherit;
   }
 
-  .br-initial#{$bkpt-suffix} {
+  .r-initial#{$bkpt-suffix} {
     border-radius: initial;
   }
 
-  .br-unset#{$bkpt-suffix} {
+  .r-unset#{$bkpt-suffix} {
     border-radius: unset;
   }
 }
