@@ -18,14 +18,15 @@
   }
 
   .word-wrap-all#{$bkpt-suffix} {
-    word-break: wrap-all;
+    word-break: break-all;
   }
 
   .word-wrap#{$bkpt-suffix} {
-    word-break: wrap;
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
 
   .word-nowrap#{$bkpt-suffix} {
-    word-break: nowrap;
+    word-break: keep-all;
   }
 }

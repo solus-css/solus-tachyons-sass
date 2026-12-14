@@ -57,6 +57,17 @@
     This will set table to full width and then
     all cells will be equal width
   */
+  // These sit here, not in the flexbox module, so that every display class for a
+  // breakpoint comes after the base ones. Otherwise either `dn flex-l` or
+  // `flex dn-l` would stop working, depending on which module came first.
+  .flex#{$bkpt-suffix} {
+    display: flex;
+  }
+
+  .inline-flex#{$bkpt-suffix} {
+    display: inline-flex;
+  }
+
   .dt--fixed#{$bkpt-suffix} {
     width: 100%;
     table-layout: fixed;

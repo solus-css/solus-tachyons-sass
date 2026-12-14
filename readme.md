@@ -55,7 +55,7 @@ Solus-Tachyons-SASS is bundled with [wallace-cli](https://github.com/projectwall
 
 Solus-Tachyons includes custom CSS properties for colors and all unit based values, where the name for each property matches its Sass variable counterpart.
 
-For example the [spacing values](http://tachyons.io/docs/layout/spacing/) for `margin-all` (ie `.ma3`) are governed by the CSS custom property: `var(--spacing-medium)` which corresponds to the Sass variable `$spacing-medium`.
+For example the [spacing values](http://tachyons.io/docs/layout/spacing/) for `margin-all` (ie `.ma3`) are governed by the CSS custom property: `var(--spacing-medium)` which corresponds to the `"spacing-medium"` key of the Sass map `$spacings`.
 
 Custom CSS properties are defined in `*-props.scss` files that appear alongside the partial definitions for that group, while global Sass variables are found in `_variables.scss`.
 
@@ -71,11 +71,7 @@ Sass global variables are defined in the file `_variables.scss`.
 
 ### Sass Mixins
 
-Each Tachyons module utilises a matched collection of Sass mixins. Mixins are defined in `*-mixins.scss` files where the mixin name is the same as the Tachyons class name:
-
-```scss
-@include ma3;  // .ma3
-```
+The classes are built by the generator mixins in `scss/generators/`. The per-class mixins from earlier versions, such as `@include ma3`, now live in [solus-tachyons-sass-mixins](https://github.com/solus-css/solus-tachyons-sass-mixins).
 
 ### Custom Breakpoints
 
@@ -102,6 +98,22 @@ $breakpoints: (
 > NOTE: Be mindful when adding arbitrary breakpoints as these will balloon the overall size of your compiled CSS, as each suite of Tachyons utility classes will be generated for every breakpoint.
 
 ## Differences between Tachyons and Solus-Tachyons
+
+Solus-Tachyons aims for parity with Tachyons v4.12.0: the same class names with the same values. `npm test` checks this against the published `tachyons` package, and every intended difference is listed at the top of `test.mjs`.
+
+### Additions
+
+- Responsive border colors, such as `.b--black-l`
+- `.word-normal`, `.word-wrap`, `.word-wrap-all` and `.word-nowrap`
+- `.pre-wrap`
+
+### Order of responsive classes
+
+Tachyons' build moves all media queries to the end of the file. Solus-Tachyons keeps each module's media queries with that module, so when two classes from different modules set the same property, the later module wins even over a responsive class. For example, in `center ml0-l`, `.center` wins.
+
+### Lists
+
+`.list` uses `list-style-type: ""` rather than `none`, because Safari stops announcing a list as a list when its markers are set to `none`.
 
 Where backwards compatibility is no longer a concern, we have begun removing or augmenting styles and rules that have either been deprecated or where modern tools and techniques are available.
 

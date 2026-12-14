@@ -7,7 +7,7 @@
 */
 @include generate-breakpoints {
   .strike#{$bkpt-suffix} {
-    text-decoration: strike;
+    text-decoration: line-through;
   }
 
   .underline#{$bkpt-suffix} {
@@ -15,6 +15,6 @@
   }
 
   .no-underline#{$bkpt-suffix} {
-    text-decoration: no-underline;
+    text-decoration: none;
   }
 }

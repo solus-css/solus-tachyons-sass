@@ -7,3 +7,7 @@
 
 */
 @include generate-classes($font-families, font-family);
+
+code {
+  font-family: var(--code, #{$code});
+}

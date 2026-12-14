@@ -27,7 +27,11 @@
 //     - Debug children
 
 // 1. External Library Includes
-@use "scss/vendor/nu-reset";
+@use "scss/vendor/normalize";
+
+// Or swap in the experimental Nu Reset. It resets margins and line heights, so
+// pages will not look the same as with Tachyons.
+// @use "scss/vendor/nu-reset";
 
 // 2. Sass Variables
 @forward "scss/variables";
@@ -108,14 +112,14 @@
 // @use "scss/modules/vertical-align";
 // @use "scss/modules/hovers";
 // @use "scss/modules/z-index";
+// @use "scss/modules/nested";
+// @use "scss/modules/debug-children";
+// @use "scss/modules/debug-grid";
 
 // Optional and Example files
 // @use "scss/modules/styles";
-// @use "scss/modules/nested";
 // @use "scss/modules/module-template";
 
 // 6. Debugging
-// Uncomment the lines below to help debug layout issues
-// @use "scss/modules/debug-children";
-// @use "scss/modules/debug-grid";
+// Uncomment the line below to outline every element on the page
 // @use "scss/modules/debug";

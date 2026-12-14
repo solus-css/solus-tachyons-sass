@@ -19,6 +19,10 @@
  *
  * */
 @include generate-breakpoints {
+  .aspect-ratio#{$bkpt-suffix} {
+    position: relative;
+    height: 0;
+  }
   @include generate-classes($ratios, padding-bottom, $bkpt-suffix);
 
   .aspect-ratio--object#{$bkpt-suffix} {

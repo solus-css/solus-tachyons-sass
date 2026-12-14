@@ -21,16 +21,16 @@
 @include generate-breakpoints {
   @include generate-classes($border-widths, border-width, $bkpt-suffix);
   /* Resets */
-  bt-0#{$bkpt-suffix} {
+  .bt-0#{$bkpt-suffix} {
     border-top-width: 0;
   }
-  br-0#{$bkpt-suffix} {
+  .br-0#{$bkpt-suffix} {
     border-right-width: 0;
   }
-  bb-0#{$bkpt-suffix} {
+  .bb-0#{$bkpt-suffix} {
     border-bottom-width: 0;
   }
-  bl-0#{$bkpt-suffix} {
+  .bl-0#{$bkpt-suffix} {
     border-left-width: 0;
   }
 }

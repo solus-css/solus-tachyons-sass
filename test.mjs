@@ -1,10 +1,125 @@
+import { readFileSync } from 'node:fs'
 import test from 'ava'
+import { transform } from 'lightningcss'
+import postcss from 'postcss'
 import * as sass from 'sass'
 
-test('tachyons-sass is able to be compiled by sass', (t) => {
-  t.plan(1)
+// Tachyons v4.12.0 is the reference. Everything Solus does differently on
+// purpose is listed here; any other difference fails the tests.
 
-  t.notThrows(() => {
-    sass.compile('tachyons.scss')
+// Classes Solus adds.
+const ADDITIONS = [
+  /^b--.+-(ns|m|l)$/, // Tachyons has no responsive border colors
+  /^word-(normal|wrap|wrap-all|nowrap)(-ns|-m|-l)?$/,
+  /^pre-wrap(-ns|-m|-l)?$/
+]
+
+// Declarations where Solus differs from the published Tachyons CSS.
+const DEVIATIONS = [
+  // From normalize.css, which Tachyons trims
+  [/^main$/, { display: 'block' }],
+  // Safari stops announcing lists as lists when the marker is `none`
+  [/^\.list$/, { 'list-style-type': '""' }],
+  // Tachyons means to scroll sideways only, but a later `overflow: scroll` wins
+  [/^\.pre$/, { overflow: 'auto hidden' }],
+  // IE6 hacks, which the Tachyons build turned into real declarations
+  [/^\.cf$/, { zoom: undefined }],
+  [/\.clip(-ns|-m|-l)?$/, { position: 'fixed!important' }],
+  [/\.f[lr](-ns|-m|-l)?$/, { display: undefined }]
+]
+
+const tachyons = readFileSync(
+  new URL('./node_modules/tachyons/css/tachyons.css', import.meta.url),
+  'utf8'
+)
+const solus = sass.compile('tachyons.scss', {
+  logger: sass.Logger.silent
+}).css
+
+/** Replace every var() as a browser would: its value, or its fallback when it has none. */
+function resolveVars (css) {
+  const props = {}
+  for (const [, name, value] of css.matchAll(/(--[\w-]+):\s*([^;}]+)/g)) {
+    props[name] ??= value
+  }
+  const pattern = /var\((--[\w-]+)(?:,\s*((?:[^()]|\([^()]*\))*))?\)/g
+  return css.replace(pattern, (_, name, fallback) => {
+    const value = props[name] ?? fallback
+    if (value === undefined) throw new Error(`${name} is not defined`)
+    return value
   })
+}
+
+/** Map of "media selector" to its final declarations, in a normal form. */
+function parse (css) {
+  const { code } = transform({
+    filename: 'in.css',
+    code: Buffer.from(resolveVars(css)),
+    minify: true,
+    errorRecovery: true
+  })
+  const rules = new Map()
+  postcss.parse(code.toString()).walkDecls((decl) => {
+    const rule = decl.parent
+    if (rule.type !== 'rule' || /^-(webkit|moz|ms)-/.test(decl.prop)) return
+    const media = rule.parent.type === 'atrule' ? rule.parent.params : ''
+    for (const selector of rule.selectors) {
+      const key = `${media} ${selector}`.trim()
+      if (!rules.has(key)) rules.set(key, {})
+      rules.get(key)[decl.prop] = normalize(decl)
+    }
+  })
+  return rules
+}
+
+/** Widths such as 33.33333% and calc(100% / 3) are equal to 3 decimals. */
+function normalize ({ value, important }) {
+  return value
+    .replace(/-webkit-transform [^,]+,(?=transform)/, '')
+    .replace(/\d*\.\d{4,}/g, (n) => String(Number(Number(n).toFixed(3)))) +
+    (important ? '!important' : '')
+}
+
+const deviations = (key) =>
+  Object.assign({}, ...DEVIATIONS.filter(([pattern]) => pattern.test(key)).map(([, declarations]) => declarations))
+
+const classNames = (rules) =>
+  new Set([...rules.keys()].flatMap((key) =>
+    [...key.matchAll(/\.(-?[a-z_][\w-]*)/gi)].map((match) => match[1])
+  ))
+
+const expected = parse(tachyons)
+const actual = parse(solus)
+
+test('every Tachyons rule exists with the same declarations', (t) => {
+  const problems = []
+  for (const [key, declarations] of expected) {
+    const want = { ...declarations, ...deviations(key) }
+    const got = actual.get(key) ?? {}
+    for (const prop of new Set([...Object.keys(want), ...Object.keys(got)])) {
+      if (want[prop] !== got[prop]) {
+        problems.push(`${key} { ${prop}: ${got[prop]} } should be ${want[prop]}`)
+      }
+    }
+  }
+  t.deepEqual(problems, [])
+})
+
+test('there are no classes beyond Tachyons and the listed additions', (t) => {
+  const known = classNames(expected)
+  const extra = [...classNames(actual)].filter(
+    (name) => !known.has(name) && !ADDITIONS.some((pattern) => pattern.test(name))
+  )
+  t.deepEqual(extra, [])
+})
+
+test('responsive display classes override the base ones in both directions', (t) => {
+  const order = [...actual.keys()]
+  const last = (name) => order.indexOf(name)
+  for (const [key] of actual) {
+    if (!/\.(dn|db|dt|dtc|flex|inline-flex)-(ns|m|l)$/.test(key)) continue
+    for (const base of ['.dn', '.db', '.dt', '.dtc', '.flex', '.inline-flex']) {
+      t.true(last(key) > last(base), `${key} must come after ${base}`)
+    }
+  }
 })

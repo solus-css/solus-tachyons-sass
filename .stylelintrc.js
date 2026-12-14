@@ -17,6 +17,11 @@ module.exports = {
         ]
       }
     ],
+    // Chrome only recognises BlinkMacSystemFont in this exact case
+    'value-keyword-case': [
+      'lower',
+      { ignoreKeywords: ['BlinkMacSystemFont', 'Consolas'] }
+    ],
     'scss/at-rule-no-unknown': true,
     'scss/at-mixin-pattern': null,
     'at-rule-empty-line-before': [

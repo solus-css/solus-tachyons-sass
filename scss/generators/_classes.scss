@@ -1,6 +1,3 @@
-@use "sass:math";
-@use "functions" as *;
-
 ///  A mixin to generate flat classes from a scss map
 ///
 ///  @param {Map} $map - The map to generate classes from.
@@ -38,7 +35,7 @@
 /// A mixin to generate compound classes with internal incrementor from a scss map
 ///
 ///  @param {Map} $map - The map to generate classes from.
-///  @param {String} $prefix - The prefix to prepend to the class name.
+///  @param {String} $prefix - The prefix to prepend to the class name, including any hyphen.
 ///  @param {String} $suffix - The suffix to append to the class name.
 ///  @param {String} $bkpt-suffix - The breakpoint suffix to append to the class name.
 ///  @param {Integer} $i - Incrementor, defaults to 0, use to set starting value.
@@ -69,15 +66,6 @@
 ) {
   @each $key, $value in $map {
     @if $key != "" {
-      // if the string $prefix does not end with '-'
-      @if not ends-with($prefix, "-") and $prefix != "" {
-        $prefix: $prefix + "-";
-      }
-
-      // if the string $suffix does not start with '-'
-      @if not starts-with($suffix, "-") and $suffix != "" {
-        $suffix: "-" + $suffix;
-      }
       @content ($key, $value, $prefix, $suffix, $bkpt-suffix, $i);
     }
     $i: $i + 1;

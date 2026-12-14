@@ -8,9 +8,6 @@
 
 */
 .list {
-  &::before {
-    content: "\200B"; /* add zero-width space */
-  }
-
-  list-style-type: none;
+  /* Hides the marker like `none`, but Safari keeps announcing it as a list */
+  list-style-type: "";
 }
