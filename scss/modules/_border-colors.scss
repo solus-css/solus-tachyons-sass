@@ -17,7 +17,7 @@
      b = border
 
    Modifiers:
-   --color-name = each color variable name is also a border color name
+     -color-name = each color variable name is also a border color name
 
    Media Query Extensions (a Solus addition, Tachyons has none here):
      -ns = not-small
@@ -26,18 +26,18 @@
 
 */
 @include generate-breakpoints {
-  @include generate-compound-classes($color-scales, "b--", "", $bkpt-suffix)
+  @include generate-compound-classes($color-scales, "b-", "", $bkpt-suffix)
     using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$key}#{$bkpt-suffix} {
       border-color: var(--#{$key}, #{$value});
     }
   }
 
-  .b--initial#{$bkpt-suffix} {
+  .b-initial#{$bkpt-suffix} {
     border-color: initial;
   }
 
-  .b--unset#{$bkpt-suffix} {
+  .b-unset#{$bkpt-suffix} {
     border-color: unset;
   }
 }
