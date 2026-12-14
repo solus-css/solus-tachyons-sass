@@ -47,8 +47,10 @@
     "devDependencies": {
         "ava": "^8.6.0",
         "eslint": "^10.17.0",
+        "lightningcss": "^1.33.0",
         "neostandard": "^0.14.2",
         "npm-run-all2": "^9.1.0",
+        "postcss": "^8.5.35",
         "prettier": "^3.10.2",
         "sass": "^1.109.0",
         "stylelint": "^18.2.0",
@@ -56,6 +58,7 @@
         "stylelint-config-standard-scss": "^18.0.0",
         "stylelint-order": "^9.0.0",
         "stylelint-prettier": "^5.1.0",
+        "tachyons": "^4.12.0",
         "wallace-cli": "^5.0.0"
     },
     "contributors": [

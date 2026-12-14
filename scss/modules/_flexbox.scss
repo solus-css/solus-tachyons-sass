@@ -1,18 +1,17 @@
 @use "../generators/breakpoints" as *;
+
+// .flex and .inline-flex live with the other display classes, see the note there.
+@use "display";
 /*
 
   FLEXBOX
 
 */
 @include generate-breakpoints {
-  .flex#{$bkpt-suffix} {
-    display: flex;
-  }
-  .inline-flex#{$bkpt-suffix} {
-    display: inline-flex;
-  }
   .flex-auto#{$bkpt-suffix} {
     flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
   }
   .flex-none#{$bkpt-suffix} {
     flex: none;
@@ -39,10 +38,10 @@
     flex-direction: row-reverse;
   }
   .items-start#{$bkpt-suffix} {
-    align-items: start;
+    align-items: flex-start;
   }
   .items-end#{$bkpt-suffix} {
-    align-items: end;
+    align-items: flex-end;
   }
   .items-center#{$bkpt-suffix} {
     align-items: center;

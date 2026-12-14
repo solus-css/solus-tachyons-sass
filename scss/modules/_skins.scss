@@ -1,6 +1,6 @@
+@use "sass:map";
 @use "../variables" as *;
 @use "../generators/classes" as *;
-@use "../generators/breakpoints" as *;
 /*
 
    SKINS
@@ -12,17 +12,22 @@
 
 */
 
+// The faintest tints are for borders only, and as text `.transparent` and
+// `.inherit` would be too generic as class names.
+$tints: "black-025", "black-0125", "white-05", "white-025", "white-0125";
+$background-colors: map.remove($color-scales, $tints...);
+$text-colors: map.remove($background-colors, "transparent", "inherit");
+
 /* Text colors */
-@include generate-compound-classes($color-scales) using
-  ($key, $value, $prefix, $suffix, $brkpoint, $i) {
-  .#{$key} {
-    color: var(--#{$key}, #{$value});
-  }
+@include generate-classes($text-colors, color);
+
+.color-inherit {
+  color: inherit;
 }
 
 /* Background colors */
-@include generate-compound-classes($color-scales, bg) using
-  ($key, $value, $prefix, $suffix, $brkpoint, $i) {
+@include generate-compound-classes($background-colors, "bg-") using
+  ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
   .#{$prefix}#{$key} {
     background-color: var(--#{$key}, #{$value});
   }

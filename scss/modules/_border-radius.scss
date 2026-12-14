@@ -23,6 +23,7 @@
 */
 @include generate-breakpoints {
   @include generate-classes($border-radii, border-radius, $bkpt-suffix);
+
   .br--bottom#{$bkpt-suffix} {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
@@ -38,5 +39,17 @@
   .br--left#{$bkpt-suffix} {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
+  }
+
+  .br-inherit#{$bkpt-suffix} {
+    border-radius: inherit;
+  }
+
+  .br-initial#{$bkpt-suffix} {
+    border-radius: initial;
+  }
+
+  .br-unset#{$bkpt-suffix} {
+    border-radius: unset;
   }
 }

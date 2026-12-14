@@ -41,12 +41,4 @@
     border-style: none;
     border-width: 0;
   }
-
-  .ba#{$bkpt-suffix},
-  .bt#{$bkpt-suffix},
-  .br#{$bkpt-suffix},
-  .bb#{$bkpt-suffix},
-  .bl#{$bkpt-suffix} {
-    border-color: currentcolor;
-  }
 }

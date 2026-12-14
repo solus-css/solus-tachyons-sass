@@ -21,3 +21,25 @@ Also:
 ## v0.1.1
 
 v0.1.1 sees improved linting and corrects some errors when migrating to @mixin generators.
+
+It also restores parity with Tachyons v4.12.0, which the v0.1.0 refactor had broken. `npm test` now compares every rule with the `tachyons@4.12.0` package.
+
+Class names are back to Tachyons' own:
+
+- Spacing and max-width classes have no hyphen: `.pa3`, not `.pa-3`; `.mw5`, not `.mw-5`.
+- `.br0`, `.code`, `.tracked`, `.tracked-tight` and `.tracked-mega` replace `.br-none`, `.monospace`, `.ls-1`, `.ls-tight` and `.letter-spacing-2`.
+- Base border colors such as `.b--black` are back. The responsive ones, such as `.b--black-l`, stay as a Solus addition.
+
+Classes that were missing:
+
+- `.pv*`, `.ph*`, `.mv*`, `.mh*`, `.hover-bg-*`, `.bt-0`, `.br-0`, `.bb-0`, `.bl-0`, `.aspect-ratio`, `.border-box`, `.color-inherit`, `.f-5`, `.f-6`, `.z-max`, the `-inherit`, `-initial` and `-unset` variants, and the nested and debug modules.
+
+Values that were wrong:
+
+- Most of the color palette, including `navy` and all the greens and pinks.
+- `.strike`, `.no-underline`, `.v-base`, `.v-mid` and the `.word-*` classes, which had invalid values and did nothing.
+- `.sans-serif`, where `BlinkMacSystemFont` had been lowercased and Chrome ignored it.
+
+Removed, because Tachyons does not have them: responsive opacity, z-index, hover color and `.overflow-container` classes, `.br-circle`, `.min-h-25`, step 8 of the spacing scale, and text, background and hover classes for the faintest tints.
+
+normalize.css is the default again. Nu Reset is still included, and can be switched on in `tachyons.scss`.

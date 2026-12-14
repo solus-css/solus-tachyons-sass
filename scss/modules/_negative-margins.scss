@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "../variables" as *;
 @use "../generators/classes" as *;
 @use "../generators/breakpoints" as *;
@@ -24,33 +25,40 @@
      7 = 7th step in spacing scale
 
 */
+// Negative margins start at step 1: there is no negative zero.
+$negative-scale: map.remove(
+  $spacings,
+  "spacing-none",
+  "spacing-copy-separator"
+);
+
 @include generate-breakpoints {
-  @include generate-compound-classes($spacings, na, "", $bkpt-suffix) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
+  @include generate-compound-classes($negative-scale, na, "", $bkpt-suffix, 1)
+    using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$i}#{$bkpt-suffix} {
       margin: calc(-1 * var(--#{$key}, #{$value}));
     }
   }
-  @include generate-compound-classes($spacings, nl, "", $bkpt-suffix) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
+  @include generate-compound-classes($negative-scale, nl, "", $bkpt-suffix, 1)
+    using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$i}#{$bkpt-suffix} {
       margin-left: calc(-1 * var(--#{$key}, #{$value}));
     }
   }
-  @include generate-compound-classes($spacings, nr, "", $bkpt-suffix) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
+  @include generate-compound-classes($negative-scale, nr, "", $bkpt-suffix, 1)
+    using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$i}#{$bkpt-suffix} {
       margin-right: calc(-1 * var(--#{$key}, #{$value}));
     }
   }
-  @include generate-compound-classes($spacings, nb, "", $bkpt-suffix) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
+  @include generate-compound-classes($negative-scale, nb, "", $bkpt-suffix, 1)
+    using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$i}#{$bkpt-suffix} {
       margin-bottom: calc(-1 * var(--#{$key}, #{$value}));
     }
   }
-  @include generate-compound-classes($spacings, nt, "", $bkpt-suffix) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
+  @include generate-compound-classes($negative-scale, nt, "", $bkpt-suffix, 1)
+    using ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
     .#{$prefix}#{$i}#{$bkpt-suffix} {
       margin-top: calc(-1 * var(--#{$key}, #{$value}));
     }

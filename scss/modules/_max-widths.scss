@@ -26,15 +26,11 @@
 
 */
 @include generate-breakpoints {
-  @include generate-compound-classes($max-widths, mw, "", $bkpt-suffix, 1) using
-    ($key, $value, $prefix, $suffix, $bkpt-suffix, $i) {
-    .#{$prefix}#{$i}#{$bkpt-suffix} {
-      max-width: var(--#{$key}, #{$value});
-    }
-  }
   .mw-100#{$bkpt-suffix} {
     max-width: 100%;
   }
+  @include generate-classes($max-widths, max-width, $bkpt-suffix);
+
   .mw-none#{$bkpt-suffix} {
     max-width: none;
   }

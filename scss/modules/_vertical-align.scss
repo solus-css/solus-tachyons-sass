@@ -6,11 +6,11 @@
 */
 @include generate-breakpoints {
   .v-base#{$bkpt-suffix} {
-    vertical-align: base;
+    vertical-align: baseline;
   }
 
   .v-mid#{$bkpt-suffix} {
-    vertical-align: mid;
+    vertical-align: middle;
   }
 
   .v-top#{$bkpt-suffix} {

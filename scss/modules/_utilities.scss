@@ -4,12 +4,12 @@
    UTILITIES
 
 */
-@include generate-breakpoints {
-  /* Equivalent to .overflow-y-scroll */
-  .overflow-container#{$bkpt-suffix} {
-    overflow-y: scroll;
-  }
+/* Equivalent to .overflow-y-scroll */
+.overflow-container {
+  overflow-y: scroll;
+}
 
+@include generate-breakpoints {
   .center#{$bkpt-suffix} {
     margin-right: auto;
     margin-left: auto;
